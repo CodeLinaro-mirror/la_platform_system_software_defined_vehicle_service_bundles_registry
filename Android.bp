@@ -1,0 +1,105 @@
+//
+// Copyright (C) 2024 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+package {
+    default_team: "trendy_team_automotive",
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+// Service Bundles Registry defaults to be used by libraries, tests and binaries.
+rust_defaults {
+    name: "service_bundles_registry@rust_defaults",
+    defaults: [
+        "sdv@rust_defaults",
+        "sdv_tracing@rust_defaults",
+    ],
+    crate_name: "sdv_service_bundles_registry",
+    rustlibs: [
+        // --- SDV libraries ---
+        // SDV logging.
+        "libsdv_log_rust",
+        // SDV communication stack identity internal library for verification FQIN requirements.
+        "libsdv_comms_id",
+        // --- AIDL/Binder and Protos APIs --
+        // SDV service bundle manifest format.
+        "libsdv_service_bundles_manifest_proto",
+        // IRegistry AIDL APIs.
+        "google.sdv.service_bundles_registry-V2-rust",
+        // --- 3rd parties --
+        // Binder library.
+        "libbinder_rs",
+        // Rust lightweight logging *facade*.
+        "liblog_rust",
+        // Idiomatic error handling in Rust.
+        "libanyhow",
+        // Rust Protobuf library.
+        "libprotobuf",
+        // Parallelization library.
+        "librayon",
+        // Android rust utilities.
+        "librustutils",
+        // name validator
+        "libsdv_comms_id_validator",
+    ],
+}
+
+// Service Bundles Registry Agent executable.
+rust_binary {
+    name: "sdv_service_bundles_registry_agent",
+    defaults: ["service_bundles_registry@rust_defaults"],
+    srcs: ["src/main.rs"],
+    system_ext_specific: true,
+    vintf_fragment_modules: ["google.sdv.service-bundles-registry-service.xml"],
+}
+
+// IRegistry vintf fragment.
+vintf_fragment {
+    name: "google.sdv.service-bundles-registry-service.xml",
+    src: "google.sdv.service-bundles-registry-service.xml",
+    system_ext_specific: true,
+}
+
+// Service Bundles Registry Agent library.
+// Warning: Used only in integration tests.
+rust_library {
+    name: "libsdv_service_bundles_registry",
+    defaults: ["service_bundles_registry@rust_defaults"],
+    srcs: [
+        "src/main.rs",
+    ],
+    // allows dead_code since the library is used only for integration testing.
+    flags: ["-A dead_code"],
+    visibility: ["//system/software_defined_vehicle/service_bundles_registry/tests"],
+    system_ext_specific: true,
+    vintf_fragment_modules: ["google.sdv.service-bundles-registry-service.xml"],
+}
+
+// Service Bundles Registry unit tests.
+rust_test {
+    name: "sdv_core_core_services_unit_service_bundles_registry_agent_test",
+    defaults: ["service_bundles_registry@rust_defaults"],
+    srcs: ["src/main.rs"],
+    test_options: {
+        unit_test: true,
+    },
+    rustlibs: [
+        // Creating temporal manifest files for testing.
+        "libtempfile",
+    ],
+    test_suites: [
+        "automotive-sdv-tests",
+        "general-tests",
+    ],
+}
