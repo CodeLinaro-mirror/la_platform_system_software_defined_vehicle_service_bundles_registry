@@ -25,7 +25,7 @@ rust_test {
     defaults: ["service_bundles_registry@rust_defaults"],
     srcs: ["device_integration_tests.rs"],
     rustlibs: [
-        "google.sdv.service_bundles_registry-V2-rust",
+        "google.sdv.service_bundles_registry-V3-rust",
     ],
     test_suites: [
         "general-tests",
