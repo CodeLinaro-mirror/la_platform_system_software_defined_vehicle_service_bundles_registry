@@ -129,7 +129,7 @@ impl MetadataValidityFilter {
             path_validator.validate_optional(&metadata.configuration_calibration_config_path)
         {
             warn!("Configuration and Calibration config path is invalid: {e:#?}");
-            // Remove invalid configuration and calibrration config path.
+            // Remove invalid configuration and calibration config path.
             metadata.configuration_calibration_config_path = None;
         };
 

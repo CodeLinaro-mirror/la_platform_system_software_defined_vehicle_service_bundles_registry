@@ -13,7 +13,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 //
-//! Set of convertors from and to different manifest formats.
+//! Set of converters from and to different manifest formats.
 
 // Conversion from protobuf to internal representation.
 pub mod from_proto;

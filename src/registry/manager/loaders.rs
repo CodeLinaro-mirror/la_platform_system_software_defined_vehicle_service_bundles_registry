@@ -13,8 +13,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 //
-//! Set of "loaders" for loading apexes, service bundles and related meta-data
-//! Loader for the SDV specific meta-data.
+//! Set of "loaders" for loading apexes, service bundles and related metadata
+//! Loader for the SDV specific metadata.
 
 // Set of commonly used constants.
 pub mod constants;
