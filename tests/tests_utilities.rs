@@ -230,6 +230,10 @@ fn service_bundle_extended(
                 .map(|config| create_full_path(package, &config)),
             accessControlListPolicyPath: sdv_config
                 .acls_config
+                .clone()
+                .map(|config| create_full_path(package, &config)),
+            authorizationPolicyPath: sdv_config
+                .acls_config
                 .map(|config| create_full_path(package, &config)),
             configurationCalibrationConfigPath: sdv_config
                 .concal_config
