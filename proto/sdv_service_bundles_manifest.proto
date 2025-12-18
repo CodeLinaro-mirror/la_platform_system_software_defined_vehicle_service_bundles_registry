@@ -99,21 +99,21 @@ message SdvServiceBundleManifestEntry {
   // Path to the diagnostics config file.
   // Warning: Must be relative path to the APEX root directory.
   //
-  // See `core_services/tools/vsidl_rc_generator/README.md` for detailed instructions.
+  // See `vsidl/vsidl_rc_generator/README.md` for detailed instructions.
   optional string diagnostics_config_path = 4101;
 
   // Optional.
   // Path to the SOME/IP config file. To be used in SOME/IP configuration apex only.
   // Warning: Must be relative path to the APEX root directory.
   //
-  // See `core_services/tools/vsidl_rc_generator/README.md` for detailed instructions.
+  // See `vsidl/vsidl_rc_generator/README.md` for detailed instructions.
   optional string external_protocol_mapping_path = 4102;
 
   // Optional.
   // Path to the file with protobuf schemas extracted from bundle's VSIDL definition.
   // Warning: Must be relative path to the APEX root directory.
   //
-  // See `core_services/tools/vsidl_rc_generator/README.md` for detailed instructions.
+  // See `vsidl/vsidl_rc_generator/README.md` for detailed instructions.
   optional string vsidl_schemas_path = 4103;
 
   // Fields from 65536 (0xFFF+1) to 1048575 (0xFFFFF) are reserved for custom metadata storage.
