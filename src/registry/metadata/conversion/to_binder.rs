@@ -47,6 +47,9 @@ impl TryFrom<&InternalServiceBundleMetadata> for BinderServiceBundleMetadata {
             accessControlListPolicyPath: get_optional_path_string(
                 &value.access_control_list_policy_path,
             )?,
+            authorizationPolicyPath: get_optional_path_string(
+                &value.access_control_list_policy_path,
+            )?,
             configurationCalibrationConfigPath: get_optional_path_string(
                 &value.configuration_calibration_config_path,
             )?,

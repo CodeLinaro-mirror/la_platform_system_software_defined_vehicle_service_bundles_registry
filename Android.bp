@@ -36,7 +36,7 @@ rust_defaults {
         // SDV service bundle manifest format.
         "libsdv_service_bundles_manifest_proto",
         // IRegistry AIDL APIs.
-        "google.sdv.service_bundles_registry-V2-rust",
+        "google.sdv.service_bundles_registry-V3-rust",
         // --- 3rd parties --
         // Binder library.
         "libbinder_rs",
