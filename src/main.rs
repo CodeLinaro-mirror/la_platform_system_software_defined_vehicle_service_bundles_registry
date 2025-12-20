@@ -16,9 +16,9 @@
 //! # SDV Service Bundles registry agent main execution function.
 //!
 //! Service Bundles Registry is a SDV Agent with a responsibility to:
-//! * Scan, detect and cache the locally available SDV Service Bundles meta-data.
+//! * Scan, detect and cache the locally available SDV Service Bundles metadata.
 //! * Verify the security restrictions for locally available SDV Service Bundles.
-//! * Provide the cached meta-data to a limited set of SDV Agents and SDV Automotive Services.
+//! * Provide the cached metadata to a limited set of SDV Agents and SDV Automotive Services.
 //!
 //! Other SDV Agents shall use the [IRegistry.aidl] to query the service bundles metadata.
 

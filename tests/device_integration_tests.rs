@@ -45,7 +45,7 @@ mod tests {
         // THEN
         assert!(
             available_service_bundles.is_ok(),
-            "Error to get available service bundles: {available_service_bundles:#?}"
+            "Error getting available service bundles: {available_service_bundles:#?}"
         );
     }
 

@@ -31,7 +31,7 @@ pub fn assert_eq_service_bundle_metadata(
         available_bundle.clone(),
         expected_bundle.clone(),
         concat!(
-            "Available and expected service bundles differs.\n",
+            "Available and expected service bundles differ.\n",
             "Available service bundle:\n{:#?}\n",
             "Expected service bundle:\n{:#?}"
         ),
@@ -270,8 +270,8 @@ struct SDVConfig {
     external_protocol_mapping_path: Option<String>,
 }
 
-// Allows dead code fo the testing only config.
-// Some fields and methods maybe used or not by the test.
+// Allows dead code for the testing only config.
+// Some fields and methods may be used or not by the test.
 #[allow(dead_code)]
 impl SDVConfig {
     fn new() -> Self {

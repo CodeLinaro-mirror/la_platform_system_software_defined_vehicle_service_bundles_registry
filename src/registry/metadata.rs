@@ -23,7 +23,7 @@ use std::path::PathBuf;
 
 // Protobuf representation of the sdv service bundle metadata loaded from APEX.
 pub mod proto_manifest;
-// Convertors from manifest to internal representation and to Binder format.
+// Converters from manifest to internal representation and to Binder format.
 pub mod conversion;
 
 /// A service bundle metadata internal representation.
