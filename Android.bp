@@ -55,6 +55,7 @@ rust_defaults {
     ],
 }
 
+
 // Service Bundles Registry Agent executable.
 rust_binary {
     name: "sdv_service_bundles_registry_agent",
@@ -62,13 +63,6 @@ rust_binary {
     srcs: ["src/main.rs"],
     system_ext_specific: true,
     vintf_fragment_modules: ["google.sdv.service-bundles-registry-service.xml"],
-}
-
-// IRegistry vintf fragment.
-vintf_fragment {
-    name: "google.sdv.service-bundles-registry-service.xml",
-    src: "google.sdv.service-bundles-registry-service.xml",
-    system_ext_specific: true,
 }
 
 // Service Bundles Registry Agent library.
@@ -83,8 +77,8 @@ rust_library {
     flags: ["-A dead_code"],
     visibility: ["//system/software_defined_vehicle/service_bundles_registry/tests"],
     system_ext_specific: true,
-    vintf_fragment_modules: ["google.sdv.service-bundles-registry-service.xml"],
 }
+
 
 // Service Bundles Registry unit tests.
 rust_test {
