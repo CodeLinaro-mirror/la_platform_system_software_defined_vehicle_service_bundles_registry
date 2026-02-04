@@ -1,0 +1,24 @@
+{
+  "sdv_core_services_presubmit": [
+    {
+      "name": "sdv_core_core_services_unit_service_bundles_registry_agent_test"
+    },
+    {
+      "name": "sdv_core_core_services_unit_service_bundles_metadata_cpp_test"
+    },
+    {
+      "name": "sdv_core_core_services_unit_service_bundles_metadata_ffi_test"
+    },
+    {
+      "name": "sdv_core_core_services_unit_service_bundles_metadata_test"
+    }
+  ],
+  "sdv_core_services_integration_tests_presubmit": [
+    {
+      "name": "sdv_core_core_services_integration_service_bundles_registry_scanning_device_test"
+    },
+    {
+      "name": "sdv_core_core_services_integration_service_bundles_registry_agent_device_test"
+    }
+  ]
+}
