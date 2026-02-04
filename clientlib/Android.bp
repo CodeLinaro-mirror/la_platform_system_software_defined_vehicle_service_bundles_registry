@@ -1,0 +1,217 @@
+//
+// Copyright (C) 2024 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+// SDV library providing the service bundle metadata to service bundle.
+// Ref: https://docs.partner.android.com/automotive/sdv/workstreams/core/service-bundle-metadata
+rust_library {
+    name: "libsdv_service_bundle_metadata",
+    srcs: ["src/lib.rs"],
+    crate_name: "sdv_service_bundle_metadata",
+    defaults: ["sdv@rust_defaults"],
+    rustlibs: [
+        // SDV manifest protobuf representation.
+        "libsdv_service_bundles_manifest_proto",
+        // SDV communication stack public library for FQIN usage.
+        "libsdv_comms_rs",
+        // Protobuf library.
+        "libprotobuf",
+        // Idiomatic error handling in Rust.
+        "libanyhow",
+        // Logging library.
+        "liblog_rust",
+    ],
+    apex_available: [
+        "//apex_available:platform",
+        "//apex_available:anyapex",
+    ],
+    system_ext_specific: true,
+    product_available: true,
+    vendor_available: true,
+    // The minimum sdk version supported by the library.
+    min_sdk_version: "34",
+}
+
+rust_test {
+    name: "sdv_core_core_services_unit_service_bundles_metadata_test",
+    srcs: ["src/lib.rs"],
+    test_suites: [
+        "automotive-sdv-tests",
+    ],
+    defaults: [
+        "sdv@rust_defaults",
+    ],
+    rustlibs: [
+        "libsdv_service_bundles_manifest_proto",
+        "libsdv_comms_rs",
+        "libprotobuf",
+        "libanyhow",
+        "liblog_rust",
+    ],
+    test_options: {
+        unit_test: true,
+    },
+    require_root: true,
+    ld_flags: ["-Wl,--no-as-needed"],
+}
+
+// Internal Rust ffi library to be called from C++
+rust_ffi {
+    name: "libcxx_service_bundle_metadata_bridge",
+    crate_name: "cxx_service_bundle_metadata_bridge",
+    srcs: ["src/cxx_bridge.rs"],
+    defaults: [
+        "sdv@rust_defaults",
+    ],
+    rustlibs: [
+        // SDV communication stack public library for FQIN usage.
+        "libsdv_comms_rs",
+        // The Rust library to be exported to C++
+        "libsdv_service_bundle_metadata",
+        // Protobuf library.
+        "libprotobuf",
+        // Idiomatic error handling in Rust.
+        "libanyhow",
+        // Provides a safe mechanism for calling Rust code from C++
+        "libcxx",
+    ],
+    apex_available: [
+        "//apex_available:platform",
+        "//apex_available:anyapex",
+    ],
+    system_ext_specific: true,
+    product_available: true,
+    vendor_available: true,
+    min_sdk_version: "34",
+    visibility: ["//visibility:private"],
+}
+
+rust_test {
+    name: "sdv_core_core_services_unit_service_bundles_metadata_ffi_test",
+    srcs: ["src/cxx_bridge.rs"],
+    test_suites: [
+        "automotive-sdv-tests",
+    ],
+    defaults: [
+        "sdv@rust_defaults",
+    ],
+    rustlibs: [
+        "libcxx",
+        "libsdv_service_bundle_metadata",
+        "libsdv_service_bundles_manifest_proto",
+        "libsdv_comms_rs",
+        "libprotobuf",
+        "libanyhow",
+        "liblog_rust",
+    ],
+    test_options: {
+        unit_test: true,
+    },
+    require_root: true,
+    ld_flags: ["-Wl,--no-as-needed"],
+}
+
+// cxx source codegen from rust api
+genrule {
+    name: "libcxx_service_bundle_metadata_bridge_code",
+    tools: ["cxxbridge"],
+    cmd: "$(location cxxbridge) $(in) > $(out)",
+    srcs: ["src/cxx_bridge.rs"],
+    out: ["sdv_service_bundle_metadata/cxx_bridge.rs.cc"],
+}
+
+// cxx header codegen from rust api
+genrule {
+    name: "libcxx_service_bundle_metadata_bridge_header",
+    tools: ["cxxbridge"],
+    cmd: "$(location cxxbridge) $(in) --header > $(out)",
+    srcs: ["src/cxx_bridge.rs"],
+    out: ["sdv_service_bundle_metadata/cxx_bridge.rs.h"],
+}
+
+// SDV C++ library providing the service bundle metadata to service bundle.
+cc_library {
+    name: "libsdv_service_bundle_metadata_cc",
+    srcs: ["src/service_metadata_provider.cpp"],
+    defaults: ["sdv@cc_defaults"],
+    shared_libs: [
+        "libbase",
+        "libprotobuf-cpp-lite",
+        "libsdv_comms_cpp",
+        "libsdv_service_bundles_manifest_proto_cc",
+        "libcxx_service_bundle_metadata_bridge",
+    ],
+    generated_headers: [
+        "cxx-bridge-header",
+        "libcxx_service_bundle_metadata_bridge_header",
+    ],
+    generated_sources: ["libcxx_service_bundle_metadata_bridge_code"],
+    export_include_dirs: ["include"],
+    export_generated_headers: [
+        "cxx-bridge-header",
+    ],
+    static_libs: [
+        "libcxx",
+    ],
+    apex_available: [
+        "//apex_available:platform",
+        "//apex_available:anyapex",
+    ],
+    system_ext_specific: true,
+    product_available: true,
+    vendor_available: true,
+    min_sdk_version: "34",
+    cppflags: [
+        // Allows exceptions because there is throw in the cxx-generated C++ code.
+        "-fexceptions",
+    ],
+}
+
+cc_test {
+    name: "sdv_core_core_services_unit_service_bundles_metadata_cpp_test",
+    team: "trendy_team_automotive",
+    defaults: ["sdv@cc_defaults"],
+    srcs: [
+        "src/service_metadata_provider_test.cpp",
+    ],
+    test_suites: [
+        "automotive-sdv-tests",
+        "general-tests",
+    ],
+    test_options: {
+        unit_test: true,
+    },
+    shared_libs: [
+        "libbase",
+        "libprotobuf-cpp-lite",
+        "libsdv_comms_id_stub",
+        "libsdv_status_cpp",
+    ],
+    static_libs: [
+        "libcxx",
+        "libgmock",
+        "libsdv_comms_cpp",
+        "libcxx_service_bundle_metadata_bridge",
+        "libsdv_service_bundle_metadata_cc",
+        "libsdv_service_bundles_manifest_proto_cc",
+    ],
+    ldflags: ["-Wl,--no-as-needed"],
+    cppflags: [
+        "-fexceptions",
+    ],
+}
