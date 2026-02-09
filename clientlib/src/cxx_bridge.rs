@@ -75,7 +75,7 @@ mod tests {
 
     #[test]
     fn test_get_service_bundles_metadata_cxx_success() {
-        let fqin_str = "vm:com.sdv.google.sample.service_bundles_registry.apex_with_one_service_bundle_rust.SampleRustForServiceBundlesRegistry/instance";
+        let fqin_str = "vm:com.android.sdv.sample.service_bundles_registry.apex_with_one_service_bundle_rust.SampleRustForServiceBundlesRegistry/instance";
         let service_bundle_name = "SampleRustForServiceBundlesRegistry";
 
         let result = get_service_bundles_metadata_cxx(fqin_str);
