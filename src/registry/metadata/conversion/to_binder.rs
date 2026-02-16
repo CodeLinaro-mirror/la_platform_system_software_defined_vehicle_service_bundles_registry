@@ -44,12 +44,11 @@ impl TryFrom<&InternalServiceBundleMetadata> for BinderServiceBundleMetadata {
             schedulingConfigPath: get_optional_path_string(&value.scheduling_config_path)?,
             logTag: value.log_tag.clone(),
             orchestrationConfigPath: get_optional_path_string(&value.orchestration_config_path)?,
+            // deprecated field: populate for backward compatibility
             accessControlListPolicyPath: get_optional_path_string(
-                &value.access_control_list_policy_path,
+                &value.authorization_policy_path,
             )?,
-            authorizationPolicyPath: get_optional_path_string(
-                &value.access_control_list_policy_path,
-            )?,
+            authorizationPolicyPath: get_optional_path_string(&value.authorization_policy_path)?,
             configurationCalibrationConfigPath: get_optional_path_string(
                 &value.configuration_calibration_config_path,
             )?,
@@ -232,7 +231,7 @@ mod tests {
             scheduling_config_path: Some(PathBuf::from("etc/config/scheduling.textproto")),
             log_tag: Some(String::from("log_tag")),
             orchestration_config_path: Some(PathBuf::from("etc/config/orchestrator.textproto")),
-            access_control_list_policy_path: Some(PathBuf::from("etc/config/acl_policy.textproto")),
+            authorization_policy_path: Some(PathBuf::from("etc/config/authz_policy.textproto")),
             configuration_calibration_config_path: Some(PathBuf::from(
                 "etc/config/concal.textproto",
             )),
