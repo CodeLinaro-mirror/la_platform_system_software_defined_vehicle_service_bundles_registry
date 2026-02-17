@@ -172,7 +172,7 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
         ),
         // Authz test(s).
         service_bundle_extended(
-            "com.sdv.google.test.authz.local_vm_acl_policy_provider",
+            "com.android.sdv.test.authz.local_vm_acl_policy_provider",
             "AuthzTest",
             0,
             "0.1 Alpha",
