@@ -49,7 +49,7 @@ fn key_value_pair_comparator(first: &KeyValuePair, second: &KeyValuePair) -> Ord
 #[allow(dead_code)]
 pub fn get_invalid_bundles_package() -> (String, ServiceBundleMetadata) {
     let ((package, _), bundle) = service_bundle_basic(
-        "com.sdv.google.sample.service_bundles_registry.apex_with_invalid_sdv_metadata",
+        "com.android.sdv.sample.service_bundles_registry.apex_with_invalid_sdv_metadata",
         "ValidServiceBundle",
         1054,
         "unversioned",
@@ -68,7 +68,7 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
     HashMap::from([
         // SBR cpp sample from isolated apex.
         service_bundle_basic(
-            "com.sdv.google.sample.service_bundles_registry.apex_with_one_service_bundle_cpp",
+            "com.android.sdv.sample.service_bundles_registry.apex_with_one_service_bundle_cpp",
             "SampleCppForServiceBundlesRegistry",
             0,
             "0.1 Alpha",
@@ -76,7 +76,7 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
         ),
         // SBR rust sample from isolated apex.
         service_bundle_basic(
-            "com.sdv.google.sample.service_bundles_registry.apex_with_one_service_bundle_rust",
+            "com.android.sdv.sample.service_bundles_registry.apex_with_one_service_bundle_rust",
             "SampleRustForServiceBundlesRegistry",
             0,
             "0.1 Alpha",
@@ -84,7 +84,7 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
         ),
         // SBR rust AND cpp samples from one apex.
         service_bundle_extended(
-            "com.sdv.google.sample.service_bundles_registry.apex_with_two_service_bundles_cpp_rust",
+            "com.android.sdv.sample.service_bundles_registry.apex_with_two_service_bundles_cpp_rust",
             "AdditionalSampleRust",
             0,
             "0.1 Alpha",
@@ -93,7 +93,7 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
             vec![KeyValuePair { key: "key".to_string(), value: "value".to_string() }],
         ),
         service_bundle_extended(
-            "com.sdv.google.sample.service_bundles_registry.apex_with_two_service_bundles_cpp_rust",
+            "com.android.sdv.sample.service_bundles_registry.apex_with_two_service_bundles_cpp_rust",
             "AdditionalSampleCpp",
             0,
             "0.1 Alpha",
@@ -110,7 +110,7 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
         ),
         // SBR configurable apex sample.
         service_bundle_extended(
-            "com.sdv.google.sample.service_bundles_registry.apex_configurable",
+            "com.android.sdv.sample.service_bundles_registry.apex_configurable",
             "ExternalServiceBundle",
             1,
             "1",

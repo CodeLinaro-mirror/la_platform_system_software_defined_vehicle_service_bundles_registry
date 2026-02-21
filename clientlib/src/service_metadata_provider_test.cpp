@@ -34,7 +34,7 @@ using sdv_comms::id::ServiceFqin;
 TEST(ServiceMetadataProviderTest, GetMetadataSuccess) {
     // The Service Bundle really exists and is by the current component
     auto valid_fqin = ServiceFqin::Create("vm",
-                                          "com.sdv.google.sample.service_bundles_registry.apex_"
+                                          "com.android.sdv.sample.service_bundles_registry.apex_"
                                           "with_one_service_bundle_rust",
                                           "SampleRustForServiceBundlesRegistry", "instance")
                               .value();
