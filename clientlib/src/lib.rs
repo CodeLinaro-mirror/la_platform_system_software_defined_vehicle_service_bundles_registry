@@ -80,7 +80,7 @@ mod tests {
     #[test]
     fn test_get_service_bundles_metadata_returns_error_on_non_existing_bundle_name() {
         let fqin = ServiceFqin::from_str(
-            "vm:com.sdv.google.sample.service_bundles_registry.apex_with_one_service_bundle_rust\
+            "vm:com.android.sdv.sample.service_bundles_registry.apex_with_one_service_bundle_rust\
             .NonExistingBundle/sample",
         )
         .unwrap();
@@ -92,7 +92,7 @@ mod tests {
     #[test]
     fn test_get_service_bundles_metadata_returns_metadata_on_correct_fqin() {
         let fqin = ServiceFqin::from_str(
-            "vm:com.sdv.google.sample.service_bundles_registry.apex_with_one_service_bundle_rust\
+            "vm:com.android.sdv.sample.service_bundles_registry.apex_with_one_service_bundle_rust\
             .SampleRustForServiceBundlesRegistry/instance",
         )
         .unwrap();
