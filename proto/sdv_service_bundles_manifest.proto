@@ -71,6 +71,8 @@ message SdvServiceBundleManifestEntry {
   // Warning: Must be relative path to the APEX root directory.
   optional string orchestration_config_path = 4096;
 
+  // Deprecated: use 'authorization_policy_path' instead.
+  //
   // Optional.
   // Path to the Access Control List (ACL) policy file.
   // Warning: Must be relative path to the APEX root directory.
@@ -78,7 +80,7 @@ message SdvServiceBundleManifestEntry {
   // ACLs policy file defines access control for Unit Types and Service Units
   // owned by the Service Bundle. Service Bundle might own neither Unit Types
   // nor Service Units, thus the field is optional.
-  optional string access_control_list_policy_path = 4097;
+  optional string access_control_list_policy_path = 4097 [deprecated = true];
 
   // Optional.
   // Path to the Configuration and Calibration config file.
@@ -115,6 +117,15 @@ message SdvServiceBundleManifestEntry {
   //
   // See `vsidl/vsidl_rc_generator/README.md` for detailed instructions.
   optional string vsidl_schemas_path = 4103;
+
+  // Optional.
+  // Path to the AuthZ policy file. Replaces deprecated 'access_control_list_policy_path' field.
+  // Warning: Must be relative path to the APEX root directory.
+  //
+  // AuthZ policy file defines access control for Unit Types and Service Units
+  // owned by the Service Bundle. Service Bundle might own neither Unit Types
+  // nor Service Units, thus the field is optional.
+  optional string authorization_policy_path = 4104;
 
   // Fields from 65536 (0xFFF+1) to 1048575 (0xFFFFF) are reserved for custom metadata storage.
   // Warning: Using the [custom_metadata] field is preferable.
