@@ -118,11 +118,10 @@ impl MetadataValidityFilter {
         };
 
         // ACL policy path validation with cleanup.
-        if let Err(e) = path_validator.validate_optional(&metadata.access_control_list_policy_path)
-        {
+        if let Err(e) = path_validator.validate_optional(&metadata.authorization_policy_path) {
             warn!("ACL policy path is invalid: {e:#?}");
-            // Remove invalid ACL policy path.
-            metadata.access_control_list_policy_path = None;
+            // Remove invalid AuthZ policy path.
+            metadata.authorization_policy_path = None;
         };
 
         if let Err(e) =
@@ -324,8 +323,7 @@ mod tests {
         let scheduling_config_path = create_temporary_file(&tmp_dir, "scheduling.textproto");
         let log_tag = String::from("log_tag");
         let orch_config_path = create_temporary_file(&tmp_dir, "orchestrator.textproto");
-        let access_control_list_policy_path =
-            create_temporary_file(&tmp_dir, "acl_policy.textproto");
+        let authorization_policy_path = create_temporary_file(&tmp_dir, "authz_policy.textproto");
         let configuration_calibration_config_path =
             create_temporary_file(&tmp_dir, "concal.textproto");
         let user_config_path = create_temporary_file(&tmp_dir, "up.textproto");
@@ -347,7 +345,7 @@ mod tests {
             scheduling_config_path: Some(scheduling_config_path),
             log_tag: Some(log_tag),
             orchestration_config_path: Some(orch_config_path),
-            access_control_list_policy_path: Some(access_control_list_policy_path),
+            authorization_policy_path: Some(authorization_policy_path),
             configuration_calibration_config_path: Some(configuration_calibration_config_path),
             user_config_path: Some(user_config_path),
             health_config_path: Some(health_config_path),
@@ -379,7 +377,7 @@ mod tests {
         assert_eq!(first.scheduling_config_path, second.scheduling_config_path);
         assert_eq!(first.log_tag, second.log_tag);
         assert_eq!(first.orchestration_config_path, second.orchestration_config_path);
-        assert_eq!(first.access_control_list_policy_path, second.access_control_list_policy_path);
+        assert_eq!(first.authorization_policy_path, second.authorization_policy_path);
         assert_eq!(
             first.configuration_calibration_config_path,
             second.configuration_calibration_config_path

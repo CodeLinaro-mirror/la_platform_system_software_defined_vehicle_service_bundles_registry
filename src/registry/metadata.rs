@@ -49,8 +49,8 @@ pub struct ServiceBundleMetadata {
     pub log_tag: Option<String>,
     /// Absolute path to the orchestration config file.
     pub orchestration_config_path: Option<PathBuf>,
-    /// Absolute path to the ACL policy file.
-    pub access_control_list_policy_path: Option<PathBuf>,
+    /// Absolute path to the AuthZ policy file.
+    pub authorization_policy_path: Option<PathBuf>,
     /// Absolute path to the configuration and calibration config file.
     pub configuration_calibration_config_path: Option<PathBuf>,
     /// Absolute path to the User Preferences config file.
@@ -104,8 +104,8 @@ mod tests {
             )),
             log_tag: Some(String::from("log_tag")),
             orchestration_config_path: Some(PathBuf::from("/apex/test/etc/config/orch.textproto")),
-            access_control_list_policy_path: Some(PathBuf::from(
-                "/apex/test/etc/config/acl_policy.textproto",
+            authorization_policy_path: Some(PathBuf::from(
+                "/apex/test/etc/config/authz_policy.textproto",
             )),
             configuration_calibration_config_path: Some(PathBuf::from(
                 "/apex/test/etc/config/concal.textproto",
@@ -129,7 +129,7 @@ mod tests {
             scheduling_config_path: None,
             log_tag: None,
             orchestration_config_path: None,
-            access_control_list_policy_path: None,
+            authorization_policy_path: None,
             configuration_calibration_config_path: None,
             user_config_path: None,
             health_config_path: None,
