@@ -150,7 +150,7 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
         ),
         // Orchestration sample(s).
         service_bundle_extended(
-            "com.sdv.google.sample.orch.apex",
+            "com.android.sdv.test.orchestrator",
             "OrchestratorSampleRustServiceBundle",
             0,
             "0.1 Alpha",
@@ -161,7 +161,7 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
             Vec::new(),
         ),
         service_bundle_extended(
-            "com.sdv.google.sample.orch.apex",
+            "com.android.sdv.test.orchestrator",
             "OrchestratorSampleCppServiceBundle",
             0,
             "0.1 Alpha",
