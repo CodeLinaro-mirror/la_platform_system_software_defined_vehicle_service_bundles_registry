@@ -120,14 +120,14 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
         ),
         // LC sample(s).
         service_bundle_basic(
-            "com.sdv.google.sample.lifecycle.apex",
+            "com.android.sdv.sample.lifecycle",
             "LifecycleRustSampleServiceBundle",
             0,
             "0.1 Alpha",
             "lib64/liboem_rust_multi_bundle_sample.so",
         ),
         service_bundle_basic(
-            "com.sdv.google.sample.lifecycle.apex",
+            "com.android.sdv.sample.lifecycle",
             "LifecycleCppSampleServiceBundle",
             0,
             "0.1 Alpha",
@@ -135,14 +135,14 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
         ),
         // LC integration tests.
         service_bundle_basic(
-            "com.sdv.google.sample.lifecycle.apex",
+            "com.android.sdv.sample.lifecycle",
             "LifecycleCppTestServiceBundle",
             0,
             "0.1 Alpha",
             "lib64/liblifecycle_cpp_service_bundle_test.so",
         ),
         service_bundle_basic(
-            "com.sdv.google.sample.lifecycle.apex",
+            "com.android.sdv.sample.lifecycle",
             "LifecycleRustTestServiceBundle",
             0,
             "0.1 Alpha",
