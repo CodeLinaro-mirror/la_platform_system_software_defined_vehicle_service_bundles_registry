@@ -49,7 +49,7 @@ fn key_value_pair_comparator(first: &KeyValuePair, second: &KeyValuePair) -> Ord
 #[allow(dead_code)]
 pub fn get_invalid_bundles_package() -> (String, ServiceBundleMetadata) {
     let ((package, _), bundle) = service_bundle_basic(
-        "com.sdv.google.sample.service_bundles_registry.apex_with_invalid_sdv_metadata",
+        "com.android.sdv.sample.service_bundles_registry.apex_with_invalid_sdv_metadata",
         "ValidServiceBundle",
         1054,
         "unversioned",
@@ -68,7 +68,7 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
     HashMap::from([
         // SBR cpp sample from isolated apex.
         service_bundle_basic(
-            "com.sdv.google.sample.service_bundles_registry.apex_with_one_service_bundle_cpp",
+            "com.android.sdv.sample.service_bundles_registry.apex_with_one_service_bundle_cpp",
             "SampleCppForServiceBundlesRegistry",
             0,
             "0.1 Alpha",
@@ -76,7 +76,7 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
         ),
         // SBR rust sample from isolated apex.
         service_bundle_basic(
-            "com.sdv.google.sample.service_bundles_registry.apex_with_one_service_bundle_rust",
+            "com.android.sdv.sample.service_bundles_registry.apex_with_one_service_bundle_rust",
             "SampleRustForServiceBundlesRegistry",
             0,
             "0.1 Alpha",
@@ -84,7 +84,7 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
         ),
         // SBR rust AND cpp samples from one apex.
         service_bundle_extended(
-            "com.sdv.google.sample.service_bundles_registry.apex_with_two_service_bundles_cpp_rust",
+            "com.android.sdv.sample.service_bundles_registry.apex_with_two_service_bundles_cpp_rust",
             "AdditionalSampleRust",
             0,
             "0.1 Alpha",
@@ -93,7 +93,7 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
             vec![KeyValuePair { key: "key".to_string(), value: "value".to_string() }],
         ),
         service_bundle_extended(
-            "com.sdv.google.sample.service_bundles_registry.apex_with_two_service_bundles_cpp_rust",
+            "com.android.sdv.sample.service_bundles_registry.apex_with_two_service_bundles_cpp_rust",
             "AdditionalSampleCpp",
             0,
             "0.1 Alpha",
@@ -110,7 +110,7 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
         ),
         // SBR configurable apex sample.
         service_bundle_extended(
-            "com.sdv.google.sample.service_bundles_registry.apex_configurable",
+            "com.android.sdv.sample.service_bundles_registry.apex_configurable",
             "ExternalServiceBundle",
             1,
             "1",
@@ -120,14 +120,14 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
         ),
         // LC sample(s).
         service_bundle_basic(
-            "com.sdv.google.sample.lifecycle.apex",
+            "com.android.sdv.sample.lifecycle",
             "LifecycleRustSampleServiceBundle",
             0,
             "0.1 Alpha",
             "lib64/liboem_rust_multi_bundle_sample.so",
         ),
         service_bundle_basic(
-            "com.sdv.google.sample.lifecycle.apex",
+            "com.android.sdv.sample.lifecycle",
             "LifecycleCppSampleServiceBundle",
             0,
             "0.1 Alpha",
@@ -135,14 +135,14 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
         ),
         // LC integration tests.
         service_bundle_basic(
-            "com.sdv.google.sample.lifecycle.apex",
+            "com.android.sdv.sample.lifecycle",
             "LifecycleCppTestServiceBundle",
             0,
             "0.1 Alpha",
             "lib64/liblifecycle_cpp_service_bundle_test.so",
         ),
         service_bundle_basic(
-            "com.sdv.google.sample.lifecycle.apex",
+            "com.android.sdv.sample.lifecycle",
             "LifecycleRustTestServiceBundle",
             0,
             "0.1 Alpha",
@@ -150,7 +150,7 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
         ),
         // Orchestration sample(s).
         service_bundle_extended(
-            "com.sdv.google.sample.orch.apex",
+            "com.android.sdv.test.orchestrator",
             "OrchestratorSampleRustServiceBundle",
             0,
             "0.1 Alpha",
@@ -161,7 +161,7 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
             Vec::new(),
         ),
         service_bundle_extended(
-            "com.sdv.google.sample.orch.apex",
+            "com.android.sdv.test.orchestrator",
             "OrchestratorSampleCppServiceBundle",
             0,
             "0.1 Alpha",
@@ -172,7 +172,7 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
         ),
         // Authz test(s).
         service_bundle_extended(
-            "com.sdv.google.test.authz.local_vm_acl_policy_provider",
+            "com.android.sdv.test.authz.local_vm_acl_policy_provider",
             "AuthzTest",
             0,
             "0.1 Alpha",
