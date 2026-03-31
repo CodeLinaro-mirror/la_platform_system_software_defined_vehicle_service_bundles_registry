@@ -38,8 +38,10 @@ impl TryFrom<ProtobufServiceBundleMetadata> for InternalServiceBundleMetadata {
             scheduling_config_path: message.scheduling_config_path.map(|path| path.into()),
             log_tag: message.log_tag,
             orchestration_config_path: message.orchestration_config_path.map(|path| path.into()),
-            access_control_list_policy_path: message
-                .access_control_list_policy_path
+            authorization_policy_path: message
+                .authorization_policy_path
+                // try to obtain from deprecated field, as a fallback.
+                .or(message.access_control_list_policy_path)
                 .map(|path| path.into()),
             configuration_calibration_config_path: message
                 .configuration_calibration_config_path
@@ -74,7 +76,7 @@ mod tests {
             scheduling_config_path: Some(String::from("etc/config/scheduling.textproto")),
             log_tag: Some(String::from("log_tag")),
             orchestration_config_path: Some(String::from("etc/config/orchestration.textproto")),
-            access_control_list_policy_path: Some(String::from("etc/config/acl_policy.textproto")),
+            authorization_policy_path: Some(String::from("etc/config/authz_policy.textproto")),
             configuration_calibration_config_path: Some(String::from(
                 "etc/config/concal.textproto",
             )),
@@ -88,6 +90,7 @@ mod tests {
                 (String::from("c"), String::from("d")),
             ]),
             special_fields: SpecialFields::new(),
+            access_control_list_policy_path: None,
         };
         // WHEN
         let conversion_result = InternalServiceBundleMetadata::try_from(protobuf_metadata.clone());
@@ -113,8 +116,8 @@ mod tests {
             protobuf_metadata.orchestration_config_path.map(PathBuf::from)
         );
         assert_eq!(
-            internal_metadata.access_control_list_policy_path,
-            protobuf_metadata.access_control_list_policy_path.map(PathBuf::from)
+            internal_metadata.authorization_policy_path,
+            protobuf_metadata.authorization_policy_path.map(PathBuf::from)
         );
         assert_eq!(
             internal_metadata.configuration_calibration_config_path,
@@ -164,19 +167,62 @@ mod tests {
         assert_eq!(internal_metadata.vsidl_schemas_path, None);
         assert_eq!(internal_metadata.external_protocol_mapping_path, None);
     }
+
     #[test]
-    fn test_protobuf_metadata_conversion_to_internal_metadata_with_absent_acl_policy() {
+    fn test_protobuf_metadata_conversion_to_internal_metadata_with_absent_authz_and_acl_policy() {
         // GIVEN
         let mut protobuf_metadata = ProtobufServiceBundleMetadata::new();
         protobuf_metadata.name = String::from("Some name");
         protobuf_metadata.native_library_path = String::from("lib64/lib.so");
+        protobuf_metadata.authorization_policy_path = None;
         protobuf_metadata.access_control_list_policy_path = None;
         // WHEN
         let conversion_result = InternalServiceBundleMetadata::try_from(protobuf_metadata.clone());
         // THEN
         assert!(conversion_result.is_ok());
         let internal_metadata = conversion_result.unwrap();
-        assert_eq!(internal_metadata.access_control_list_policy_path, None)
+        assert_eq!(internal_metadata.authorization_policy_path, None)
+    }
+
+    #[test]
+    fn test_protobuf_metadata_conversion_to_internal_metadata_with_absent_authz_policy_fallback() {
+        // GIVEN
+        let mut protobuf_metadata = ProtobufServiceBundleMetadata::new();
+        protobuf_metadata.name = String::from("Some name");
+        protobuf_metadata.native_library_path = String::from("lib64/lib.so");
+        protobuf_metadata.authorization_policy_path = None;
+        protobuf_metadata.access_control_list_policy_path =
+            Some(String::from("etc/config/acl_policy.textproto"));
+        // WHEN
+        let conversion_result = InternalServiceBundleMetadata::try_from(protobuf_metadata.clone());
+        // THEN
+        assert!(conversion_result.is_ok());
+        let internal_metadata = conversion_result.unwrap();
+        assert_eq!(
+            internal_metadata.authorization_policy_path,
+            protobuf_metadata.access_control_list_policy_path.map(PathBuf::from)
+        )
+    }
+
+    #[test]
+    fn test_protobuf_metadata_conversion_to_internal_metadata_with_both_authz_and_acl_policy() {
+        // GIVEN
+        let mut protobuf_metadata = ProtobufServiceBundleMetadata::new();
+        protobuf_metadata.name = String::from("Some name");
+        protobuf_metadata.native_library_path = String::from("lib64/lib.so");
+        protobuf_metadata.authorization_policy_path =
+            Some(String::from("etc/config/authz_policy.textproto"));
+        protobuf_metadata.access_control_list_policy_path =
+            Some(String::from("etc/config/acl_policy.textproto"));
+        // WHEN
+        let conversion_result = InternalServiceBundleMetadata::try_from(protobuf_metadata.clone());
+        // THEN
+        assert!(conversion_result.is_ok());
+        let internal_metadata = conversion_result.unwrap();
+        assert_eq!(
+            internal_metadata.authorization_policy_path,
+            protobuf_metadata.authorization_policy_path.map(PathBuf::from)
+        )
     }
 
     #[test]

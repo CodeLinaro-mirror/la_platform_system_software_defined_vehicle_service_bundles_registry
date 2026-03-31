@@ -97,8 +97,8 @@ impl ServiceBundlesMetadataLoader {
                 metadata.orchestration_config_path = metadata
                     .orchestration_config_path
                     .map(|relative_path| Path::join(&sdv_apex.apex_path, relative_path));
-                metadata.access_control_list_policy_path = metadata
-                    .access_control_list_policy_path
+                metadata.authorization_policy_path = metadata
+                    .authorization_policy_path
                     .map(|relative_path| Path::join(&sdv_apex.apex_path, relative_path));
                 metadata.configuration_calibration_config_path = metadata
                     .configuration_calibration_config_path
@@ -240,7 +240,7 @@ mod tests {
                     native_library_path: "lib64/lib.so"
                     scheduling_config_path: "etc/scheduling_config_path_config"
                     orchestration_config_path: "etc/orch_config"
-                    access_control_list_policy_path: "etc/acl_policy"
+                    authorization_policy_path: "etc/authz_policy"
                     configuration_calibration_config_path: "etc/concal_config"
                     user_config_path: "etc/up_config"
                     health_config_path: "etc/hm_config"
@@ -280,10 +280,7 @@ mod tests {
         assert_eq!(service_bundle.version_name, "v2024");
         assert!(service_bundle.native_library_path.ends_with("lib64/lib.so"));
         assert!(service_bundle.orchestration_config_path.unwrap().ends_with("etc/orch_config"));
-        assert!(service_bundle
-            .access_control_list_policy_path
-            .unwrap()
-            .ends_with("etc/acl_policy"));
+        assert!(service_bundle.authorization_policy_path.unwrap().ends_with("etc/authz_policy"));
         assert!(service_bundle
             .configuration_calibration_config_path
             .unwrap()
