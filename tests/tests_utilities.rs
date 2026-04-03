@@ -126,12 +126,18 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
             "0.1 Alpha",
             "lib64/liboem_rust_multi_bundle_sample.so",
         ),
-        service_bundle_basic(
+        service_bundle_extended(
             "com.android.sdv.sample.lifecycle",
             "LifecycleCppSampleServiceBundle",
             0,
             "0.1 Alpha",
             "lib64/liboem_service_bundle_cpp_sample.so",
+            SDVConfig::new()
+                .with_authorization("etc/permissions/LifecycleCppSampleServiceBundle.textproto")
+                // In to_binder.rs the ACL is populated with authorization
+                // path for backward compatibility.
+                .with_acls("etc/permissions/LifecycleCppSampleServiceBundle.textproto"),
+            Vec::new()
         ),
         // LC integration tests.
         service_bundle_basic(
@@ -167,7 +173,11 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
             "0.1 Alpha",
             "lib64/liboem_orchestrator_service_bundle_cpp_sample.so",
             SDVConfig::new()
-                .with_orch("etc/config/orchestration/OrchestratorSampleCppServiceBundle.textproto"),
+                .with_orch("etc/config/orchestration/OrchestratorSampleCppServiceBundle.textproto")
+                .with_authorization("etc/config/permissions/OrchestratorSampleCppServiceBundle.textproto")
+                // In to_binder.rs the ACL is populated with authorization
+                // path for backward compatibility.
+                .with_acls("etc/config/permissions/OrchestratorSampleCppServiceBundle.textproto"),
             Vec::new(),
         ),
         // Authz test(s).
@@ -268,6 +278,7 @@ struct SDVConfig {
     diagnostics_config_path: Option<String>,
     vsidl_schemas_path: Option<String>,
     external_protocol_mapping_path: Option<String>,
+    authorization_config: Option<String>,
 }
 
 // Allows dead code for the testing only config.
@@ -285,6 +296,7 @@ impl SDVConfig {
             diagnostics_config_path: None,
             vsidl_schemas_path: None,
             external_protocol_mapping_path: None,
+            authorization_config: None,
         }
     }
 
@@ -300,6 +312,11 @@ impl SDVConfig {
 
     fn with_acls(mut self, config: &str) -> Self {
         self.acls_config = Some(config.to_string());
+        self
+    }
+
+    fn with_authorization(mut self, config: &str) -> Self {
+        self.authorization_config = Some(config.to_string());
         self
     }
 
