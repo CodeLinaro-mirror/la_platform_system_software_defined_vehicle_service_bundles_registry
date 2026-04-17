@@ -120,14 +120,14 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
         ),
         // LC sample(s).
         service_bundle_basic(
-            "com.sdv.google.sample.lifecycle.apex",
+            "com.android.sdv.sample.lifecycle",
             "LifecycleRustSampleServiceBundle",
             0,
             "0.1 Alpha",
             "lib64/liboem_rust_multi_bundle_sample.so",
         ),
         service_bundle_basic(
-            "com.sdv.google.sample.lifecycle.apex",
+            "com.android.sdv.sample.lifecycle",
             "LifecycleCppSampleServiceBundle",
             0,
             "0.1 Alpha",
@@ -135,14 +135,14 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
         ),
         // LC integration tests.
         service_bundle_basic(
-            "com.sdv.google.sample.lifecycle.apex",
+            "com.android.sdv.sample.lifecycle",
             "LifecycleCppTestServiceBundle",
             0,
             "0.1 Alpha",
             "lib64/liblifecycle_cpp_service_bundle_test.so",
         ),
         service_bundle_basic(
-            "com.sdv.google.sample.lifecycle.apex",
+            "com.android.sdv.sample.lifecycle",
             "LifecycleRustTestServiceBundle",
             0,
             "0.1 Alpha",
@@ -150,7 +150,7 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
         ),
         // Orchestration sample(s).
         service_bundle_extended(
-            "com.sdv.google.sample.orch.apex",
+            "com.android.sdv.test.orchestrator",
             "OrchestratorSampleRustServiceBundle",
             0,
             "0.1 Alpha",
@@ -161,7 +161,7 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
             Vec::new(),
         ),
         service_bundle_extended(
-            "com.sdv.google.sample.orch.apex",
+            "com.android.sdv.test.orchestrator",
             "OrchestratorSampleCppServiceBundle",
             0,
             "0.1 Alpha",
@@ -172,7 +172,7 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
         ),
         // Authz test(s).
         service_bundle_extended(
-            "com.sdv.google.test.authz.local_vm_acl_policy_provider",
+            "com.android.sdv.test.authz.local_vm_acl_policy_provider",
             "AuthzTest",
             0,
             "0.1 Alpha",
