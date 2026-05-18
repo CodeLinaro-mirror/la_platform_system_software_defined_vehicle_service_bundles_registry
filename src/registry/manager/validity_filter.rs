@@ -119,7 +119,7 @@ impl MetadataValidityFilter {
 
         // ACL policy path validation with cleanup.
         if let Err(e) = path_validator.validate_optional(&metadata.authorization_policy_path) {
-            warn!("ACL policy path is invalid: {e:#?}");
+            warn!("Authz policy path is invalid: {e:#?}");
             // Remove invalid AuthZ policy path.
             metadata.authorization_policy_path = None;
         };
