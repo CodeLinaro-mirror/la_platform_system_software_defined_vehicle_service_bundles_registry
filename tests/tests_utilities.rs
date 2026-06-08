@@ -119,12 +119,15 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
             Vec::new(),
         ),
         // LC sample(s).
-        service_bundle_basic(
+        service_bundle_extended(
             "com.android.sdv.sample.lifecycle",
             "LifecycleRustSampleServiceBundle",
             0,
             "0.1 Alpha",
             "lib64/liboem_rust_multi_bundle_sample.so",
+            SDVConfig::new()
+                .with_orch("etc/orchestration/LifecycleRustSampleServiceBundle.textproto"),
+            Vec::new(),
         ),
         service_bundle_extended(
             "com.android.sdv.sample.lifecycle",
@@ -136,8 +139,9 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
                 .with_authorization("etc/permissions/LifecycleCppSampleServiceBundle.textproto")
                 // In to_binder.rs the ACL is populated with authorization
                 // path for backward compatibility.
-                .with_acls("etc/permissions/LifecycleCppSampleServiceBundle.textproto"),
-            Vec::new()
+                .with_acls("etc/permissions/LifecycleCppSampleServiceBundle.textproto")
+                .with_orch("etc/orchestration/LifecycleCppSampleServiceBundle.textproto"),
+            Vec::new(),
         ),
         // LC integration tests.
         service_bundle_basic(
@@ -174,7 +178,9 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
             "lib64/liboem_orchestrator_service_bundle_cpp_sample.so",
             SDVConfig::new()
                 .with_orch("etc/config/orchestration/OrchestratorSampleCppServiceBundle.textproto")
-                .with_authorization("etc/config/permissions/OrchestratorSampleCppServiceBundle.textproto")
+                .with_authorization(
+                    "etc/config/permissions/OrchestratorSampleCppServiceBundle.textproto",
+                )
                 // In to_binder.rs the ACL is populated with authorization
                 // path for backward compatibility.
                 .with_acls("etc/config/permissions/OrchestratorSampleCppServiceBundle.textproto"),
