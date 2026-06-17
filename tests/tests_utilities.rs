@@ -135,12 +135,7 @@ pub fn get_expected_service_bundles() -> HashMap<(String, String), ServiceBundle
             0,
             "0.1 Alpha",
             "lib64/liboem_service_bundle_cpp_sample.so",
-            SDVConfig::new()
-                .with_authorization("etc/permissions/LifecycleCppSampleServiceBundle.textproto")
-                // In to_binder.rs the ACL is populated with authorization
-                // path for backward compatibility.
-                .with_acls("etc/permissions/LifecycleCppSampleServiceBundle.textproto")
-                .with_orch("etc/orchestration/LifecycleCppSampleServiceBundle.textproto"),
+            SDVConfig::new(),
             Vec::new(),
         ),
         // LC integration tests.
