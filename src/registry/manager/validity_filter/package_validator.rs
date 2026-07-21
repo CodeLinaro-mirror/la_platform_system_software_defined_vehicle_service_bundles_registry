@@ -14,7 +14,7 @@
 // limitations under the License.
 //
 //! Service bundle package name validation in a loaded service bundle metadata.
-use anyhow::{Context, Result};
+use anyhow::{Context, Result, bail};
 
 /// Package name validator according to SDV name convention.
 /// Ref: https://docs.partner.android.com/automotive/sdv/core-areas/naming-conventions#package-name
@@ -23,6 +23,14 @@ pub struct ServiceBundlePackageValidator {}
 impl ServiceBundlePackageValidator {
     /// Validates that the sdv service bundle package is valid.
     pub fn validate(package: &str) -> Result<()> {
+        if sdv_middleware_flags::spiffe_id() {
+            if package.starts_with("com.android.sdv.sys.") || package.starts_with("sui.") {
+                bail!(
+                    "Package name cannot start with reserved namespaces 'com.android.sdv.sys.' \
+                    or 'sui.'"
+                );
+            }
+        }
         // Use an existing SDV comm stack validation.
         sdv_comms_id_validator::validate_package_namespace(package)
             .with_context(|| format!("Service bundle package is not valid: '{package}'"))
@@ -61,5 +69,39 @@ mod tests {
         let result = ServiceBundlePackageValidator::validate(package);
         // THEN
         assert!(result.is_ok(), "Result: {result:#?}");
+    }
+
+    #[test]
+    fn test_package_restricted_namespaces_when_spiffe_id_enabled() {
+        // GIVEN
+        sdv_middleware_flags::set_spiffe_id(true);
+
+        let sys_package = "com.android.sdv.sys.some_package";
+        let sui_package = "sui.another_package";
+
+        // WHEN
+        let sys_result = ServiceBundlePackageValidator::validate(sys_package);
+        let sui_result = ServiceBundlePackageValidator::validate(sui_package);
+
+        // THEN
+        assert!(sys_result.is_err(), "Expected error for sys package. Result: {sys_result:#?}");
+        assert!(sui_result.is_err(), "Expected error for sui package. Result: {sui_result:#?}");
+    }
+
+    #[test]
+    fn test_package_restricted_namespaces_when_spiffe_id_disabled() {
+        // GIVEN
+        sdv_middleware_flags::set_spiffe_id(false);
+
+        let sys_package = "com.android.sdv.sys.some_package";
+        let sui_package = "sui.another_package";
+
+        // WHEN
+        let sys_result = ServiceBundlePackageValidator::validate(sys_package);
+        let sui_result = ServiceBundlePackageValidator::validate(sui_package);
+
+        // THEN
+        assert!(sys_result.is_ok(), "Expected success for sys package. Result: {sys_result:#?}");
+        assert!(sui_result.is_ok(), "Expected success for sui package. Result: {sui_result:#?}");
     }
 }

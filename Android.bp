@@ -61,6 +61,7 @@ rust_binary {
     defaults: ["service_bundles_registry@rust_defaults"],
     srcs: ["src/main.rs"],
     vintf_fragment_modules: ["google.sdv.service-bundles-registry-service.xml"],
+    rustlibs: ["libsdv_middleware_flags"],
 }
 
 // Service Bundles Registry Agent library.
@@ -74,6 +75,7 @@ rust_library {
     // allows dead_code since the library is used only for integration testing.
     flags: ["-A dead_code"],
     visibility: ["//system/software_defined_vehicle/service_bundles_registry/tests"],
+    rustlibs: ["libsdv_middleware_flags"],
 }
 
 // Service Bundles Registry unit tests.
@@ -87,6 +89,7 @@ rust_test {
     rustlibs: [
         // Creating temporal manifest files for testing.
         "libtempfile",
+        "libsdv_middleware_flags_test",
     ],
     test_suites: [
         "automotive-sdv-tests",
