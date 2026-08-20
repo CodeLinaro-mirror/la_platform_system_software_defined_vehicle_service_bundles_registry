@@ -14,7 +14,7 @@
 // limitations under the License.
 //
 //! File path(es) validation in a loaded service bundle metadata.
-use anyhow::{ensure, Result};
+use anyhow::{Result, ensure};
 use std::path::Component::ParentDir;
 use std::path::Path;
 use std::path::PathBuf;
@@ -53,11 +53,15 @@ impl FilePathValidator {
     // Only file paths are safe. Folders are not allowed.
     // Paths with references to the parent directory (i.e. '..') are not safe.
     // Paths out of the provide [root_prefix] are also not safe.
+    // Symlinks are only allowed if they point to a file under [root_prefix]
     fn is_path_safe(&self, file_path: &Path) -> bool {
+        let Ok(canonical_path) = file_path.canonicalize() else {
+            return false;
+        };
         file_path.is_absolute()
-            && file_path.is_file()
+            && canonical_path.is_file()
             && !file_path.components().any(|component| matches!(component, ParentDir))
-            && file_path.starts_with(self.root_path.as_path())
+            && canonical_path.starts_with(self.root_path.as_path())
     }
 }
 
@@ -154,7 +158,7 @@ mod tests {
         std::fs::soft_link(&origin, &symlink_path).unwrap();
         assert!(symlink_path.is_file(), "Symlink doesn't exist: {}", symlink_path.display());
         // WHEN
-        let is_safe_result = FilePathValidator::new(apex_dir1.path()).is_path_safe(&symlink_path);
+        let is_safe_result = FilePathValidator::new(apex_dir2.path()).is_path_safe(&symlink_path);
         // THEN
         assert!(
             !is_safe_result,
